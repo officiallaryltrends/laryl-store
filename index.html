@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mila — handmade beaded jewellery and earrings, made with love in Tamil Nadu.">
+<title>LARYL | Handmade Jewellery</title>
+<style>
+:root{--ink:#382b37;--muted:#806f7d;--pink:#f7e8ef;--lav:#eee9fa;--cream:#fffaf7;--accent:#9a6c91;--line:#eadde6;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{text-align:center;background:#6d5268;color:white;padding:9px 14px;font:12px Arial,sans-serif;letter-spacing:.08em}
+header{position:sticky;top:0;z-index:5;background:#fffaf7ed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:31px;letter-spacing:.13em;font-weight:bold;text-decoration:none;color:var(--ink)}
+.navlinks{display:flex;gap:22px;align-items:center;font:13px Arial,sans-serif}.navlinks a{color:var(--ink);text-decoration:none}
+.cartbtn,.primary{border:0;border-radius:999px;background:var(--ink);color:white;padding:12px 19px;font:13px Arial,sans-serif}
+.hero{max-width:1160px;margin:28px auto 54px;padding:0 22px}
+.hero-inner{min-height:410px;border-radius:26px;background:linear-gradient(115deg,#f7e6ed,#eee9fa 58%,#f9efe9);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}
+.hero-copy{padding:65px 7%;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(42px,6vw,72px);line-height:.98;font-weight:normal;margin:18px 0}
+.hero p{font-size:17px;line-height:1.7;color:#6e5b6a;max-width:420px}
+.hero-art{display:grid;place-items:center;padding:28px}
+.art-card{width:min(100%,390px);aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#f5d8e7 9% 35%,#d9c8ee 36% 65%,#f7e8ef 66%);display:grid;place-items:center;box-shadow:0 22px 60px #8b668322}
+.art-card span{font-size:110px;filter:drop-shadow(0 8px 8px #8b668344)}
+.section{max-width:1160px;margin:0 auto 65px;padding:0 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:16px}
+h2{font-size:36px;font-weight:normal;margin:7px 0}
+.section-head p{font:13px Arial,sans-serif;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.product-art{aspect-ratio:1.08/1;display:grid;place-items:center;background:linear-gradient(145deg,#f7e9ef,#eeeafa);font-size:75px}
+.product:nth-child(3n+2) .product-art{background:linear-gradient(145deg,#f9eee5,#f4e2ec)}
+.product:nth-child(3n) .product-art{background:linear-gradient(145deg,#eeebfa,#f9eaf0)}
+.product-info{padding:17px}
+.product-info h3{font-size:20px;font-weight:normal;margin:0 0 7px}
+.product-info p{font:13px/1.5 Arial,sans-serif;color:var(--muted);min-height:38px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font: bold 16px Arial,sans-serif}
+.add{border:1px solid var(--ink);background:white;color:var(--ink);border-radius:999px;padding:9px 14px;font:12px Arial,sans-serif}
+.add:hover{background:var(--ink);color:white}
+.note{background:#f4edf5;border-radius:20px;padding:28px;text-align:center;color:#6e5b6a}
+.note h2{font-size:29px}
+footer{background:#f1e9f0;padding:36px 22px;text-align:center;color:#6e5b6a;font:13px/1.8 Arial,sans-serif}
+.drawer-backdrop{position:fixed;inset:0;background:#241b2488;z-index:9;display:none}
+.drawer{position:fixed;right:0;top:0;height:100%;width:min(440px,100%);background:#fffaf7;z-index:10;padding:24px;overflow:auto;transform:translateX(105%);transition:.25s}
+.drawer.open{transform:translateX(0)}.drawer-backdrop.show{display:block}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:transparent;font-size:26px}
+.cartline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:13px 0;font:14px Arial,sans-serif}
+.qty button{border:1px solid var(--line);background:white;border-radius:50%;width:25px;height:25px}
+.total{display:flex;justify-content:space-between;font:bold 17px Arial,sans-serif;padding:18px 0}
+form{display:grid;gap:10px;margin-top:12px}label{font:12px Arial,sans-serif;color:var(--muted)}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:14px Arial,sans-serif}
+.small{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
+.paybox{background:#f3edf6;border-radius:13px;padding:14px;margin-top:12px}
+.paybox strong{font:13px Arial,sans-serif}.paybox p{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
+.hidden{display:none!important}
+@media(max-width:720px){.navlinks{gap:12px}.navlinks a{display:none}.hero-inner{grid-template-columns:1fr}.hero-copy{padding:42px 28px 12px}.hero-art{padding:12px 30px 35px}.art-card{max-width:260px}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.product-info{padding:12px}.product-info h3{font-size:17px}.product-info p{font-size:12px}.section-head{display:block}.section-head p{margin-top:8px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.logo{font-size:26px}.cartbtn{padding:10px 13px}}
+</style>
+</head>
+<body>
+<div class="topbar">HANDMADE WITH LOVE · SHIPPING WITHIN TAMIL NADU ONLY</div>
+<header><nav class="nav">
+<a class="logo" href="#">LARYL<span style="color:#b78cac">.</span></a>
+<div class="navlinks"><a href="#shop">SHOP</a><a href="#story">OUR STORY</a><a href="#contact">CONTACT</a></div>
+<button class="cartbtn" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button>
+</nav></header>
+<main>
+<section class="hero"><div class="hero-inner">
+<div class="hero-copy"><div class="eyebrow">Little things, lovely details</div><h1>Jewellery<br>with a little<br>more heart.</h1>
+<p>Hand-assembled beaded jewellery and earrings, thoughtfully made to add a little colour to your everyday.</p>
+<a class="primary" href="#shop" style="text-decoration:none;width:max-content">EXPLORE THE COLLECTION</a></div>
+<div class="hero-art"><div class="art-card"><span>✿</span></div></div>
+</div></section>
+<section class="section" id="shop"><div class="section-head"><div><div class="eyebrow">The mila collection</div><h2>Made to make you smile.</h2></div><p>Small-batch · Handmade · Full of colour</p></div>
+<div class="grid" id="products"></div></section>
+<section class="section" id="story"><div class="note"><div class="eyebrow">A little about us</div><h2>Made by hand, chosen with love.</h2><p style="font:14px/1.8 Arial,sans-serif;max-width:650px;margin:auto">Mila is a small handmade jewellery shop creating cheerful beaded pieces and earrings. Every piece is assembled with care. Thank you for supporting a small creative business.</p></div></section>
+<section class="section" id="contact"><div class="section-head"><div><div class="eyebrow">We're happy to help</div><h2>Contact LARYL</h2></div></div><p style="font:14px/1.8 Arial,sans-serif;color:var(--muted)">For product questions, custom requests or order updates, contact us through the WhatsApp link provided by the shop owner.</p></section>
+</main>
+<footer>LARYL · Handmade jewellery<br>Currently delivering within Tamil Nadu only.<br><span>Instagram: Add your Instagram handle here</span><br><span>Shipping and returns: Please contact us before ordering for current policies.</span></footer>
+
+<div class="drawer-backdrop" id="backdrop" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+<div class="drawer-head"><h2>Your bag</h2><button class="close" onclick="closeCart()">×</button></div>
+<div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+<div class="small">Prepaid orders only. Delivery is currently available within Tamil Nadu. Shipping charges will be confirmed before payment.</div>
+<form id="checkoutForm" onsubmit="placeOrder(event)">
+<label>Your name<input id="customerName" required autocomplete="name" placeholder="Name"></label>
+<label>Mobile number<input id="customerPhone" required inputmode="tel" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"></label>
+<label>Delivery address<textarea id="customerAddress" required rows="3" placeholder="House, street, area, city, PIN code"></textarea></label>
+<label>District<select id="district" required><option value="">Choose district</option><option>Chennai</option><option>Chengalpattu</option><option>Kancheepuram</option><option>Tiruvallur</option><option>Coimbatore</option><option>Madurai</option><option>Tiruchirappalli</option><option>Salem</option><option>Tirunelveli</option><option>Vellore</option><option>Other Tamil Nadu district</option></select></label>
+<div class="paybox"><strong>Payment by UPI</strong><p>After you submit your order, WhatsApp will open with your order details. The seller will share the UPI payment instructions. Your order is confirmed only after payment is checked.</p></div>
+<button class="primary" type="submit">CONTINUE TO WHATSAPP</button>
+</form>
+</aside>
+<script>
+// OWNER SETUP: replace these sample products, prices, WhatsApp number and Instagram handle.
+const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Example: 919876543210 (country code + number, no + sign)
+const PRODUCTS = [
+ {id:1,name:"Daisy Bead Earrings",desc:"A cheerful floral pair, assembled by hand.",price:199,emoji:"🌼"},
+ {id:2,name:"Pastel Bead Earrings",desc:"Soft pastel colours for everyday styling.",price:179,emoji:"🩷"},
+ {id:3,name:"Rainbow Bead Bracelet",desc:"A colourful little accent for your wrist.",price:149,emoji:"🌈"},
+ {id:4,name:"Pearl & Bead Earrings",desc:"A delicate handmade statement pair.",price:229,emoji:"🤍"},
+ {id:5,name:"Colour Pop Bracelet",desc:"Bright beads, playful everyday style.",price:159,emoji:"💜"},
+ {id:6,name:"Custom Bead Pair",desc:"Ask us about colours and custom options.",price:249,emoji:"✨"}
+];
+let cart=[];
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function renderProducts(){document.getElementById("products").innerHTML=PRODUCTS.map(p=>`<article class="product"><div class="product-art">${p.emoji}</div><div class="product-info"><h3>${p.name}</h3><p>${p.desc}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">ADD +</button></div></div></article>`).join("")}
+function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});updateCart();openCart()}
+function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0));document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{let p=PRODUCTS.find(p=>p.id===x.id);return `<div class="cartline"><div><strong>${p.name}</strong><br>${money(p.price)} × ${x.qty}</div><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button> ${x.qty} <button onclick="changeQty(${x.id},1)">+</button></div></div>`}).join(""):"<p class='small'>Your bag is empty. Add something lovely!</p>"}
+function changeQty(id,d){let x=cart.find(x=>x.id===id);if(x){x.qty+=d;if(x.qty<=0)cart=cart.filter(y=>y.id!==id)}updateCart()}
+function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("backdrop").classList.add("show")}
+function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("backdrop").classList.remove("show")}
+function placeOrder(e){e.preventDefault();if(!cart.length){alert("Your bag is empty.");return}const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim(),district=document.getElementById("district").value;const total=cart.reduce((s,x)=>s+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0);const lines=cart.map(x=>{let p=PRODUCTS.find(p=>p.id===x.id);return `${p.name} x ${x.qty} = ${money(p.price*x.qty)}`});const msg=`Hello LARYL! I would like to place a PREPAID order.\n\nName: ${name}\nMobile: ${phone}\nAddress: ${address}\nDistrict: ${district}\n\nItems:\n${lines.join("\n")}\n\nProduct total: ${money(total)}\nPlease confirm shipping charges and share UPI payment details. I understand the order is confirmed only after payment verification.`;if(!/^91[6-9][0-9]{9}$/.test(WHATSAPP_NUMBER)){alert("The store owner needs to add a valid WhatsApp number in the website setup before orders can be sent.");return}window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank")}
+renderProducts();updateCart();
+</script>
+</body></html>
