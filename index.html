@@ -91,10 +91,14 @@ input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);borde
 <label>Mobile number<input id="customerPhone" required inputmode="tel" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"></label>
 <label>Delivery address<textarea id="customerAddress" required rows="3" placeholder="House, street, area, city, PIN code"></textarea></label>
 <label>District<select id="district" required><option value="">Choose district</option><option>Chennai</option><option>Chengalpattu</option><option>Kancheepuram</option><option>Tiruvallur</option><option>Coimbatore</option><option>Madurai</option><option>Tiruchirappalli</option><option>Salem</option><option>Tirunelveli</option><option>Vellore</option><option>Other Tamil Nadu district</option></select></label>
-<div class="paybox"><strong>Payment by UPI</strong><p>After you submit your order, WhatsApp will open with your order details. The seller will share the UPI payment instructions. Your order is confirmed only after payment is checked.</p></div>
-<button class="primary" type="submit">CONTINUE TO WHATSAPP</button>
+<div class="paybox">
+<strong>Secure online payment</strong>
+<p>Pay securely through Razorpay using UPI, cards and other available payment methods.</p>
+</div>
+<button class="primary" id="payButton" type="submit">PAY SECURELY</button>
 </form>
 </aside>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
 // OWNER SETUP: replace these sample products, prices, WhatsApp number and Instagram handle.
 const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Example: 919876543210 (country code + number, no + sign)
@@ -114,7 +118,142 @@ function updateCart(){document.getElementById("cartCount").textContent=cart.redu
 function changeQty(id,d){let x=cart.find(x=>x.id===id);if(x){x.qty+=d;if(x.qty<=0)cart=cart.filter(y=>y.id!==id)}updateCart()}
 function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("backdrop").classList.add("show")}
 function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("backdrop").classList.remove("show")}
-function placeOrder(e){e.preventDefault();if(!cart.length){alert("Your bag is empty.");return}const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim(),district=document.getElementById("district").value;const total=cart.reduce((s,x)=>s+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0);const lines=cart.map(x=>{let p=PRODUCTS.find(p=>p.id===x.id);return `${p.name} x ${x.qty} = ${money(p.price*x.qty)}`});const msg=`Hello LARYL! I would like to place a PREPAID order.\n\nName: ${name}\nMobile: ${phone}\nAddress: ${address}\nDistrict: ${district}\n\nItems:\n${lines.join("\n")}\n\nProduct total: ${money(total)}\nPlease confirm shipping charges and share UPI payment details. I understand the order is confirmed only after payment verification.`;if(!/^91[6-9][0-9]{9}$/.test(WHATSAPP_NUMBER)){alert("The store owner needs to add a valid WhatsApp number in the website setup before orders can be sent.");return}window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank")}
+
+async function placeOrder(e) {
+  e.preventDefault();
+
+  if (!cart.length) {
+    alert("Your bag is empty.");
+    return;
+  }
+
+  const button = document.getElementById("payButton");
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  const district = document.getElementById("district").value;
+
+  if (!/^[6-9][0-9]{9}$/.test(phone)) {
+    alert("Please enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
+
+  try {
+    const orderResponse = await fetch(
+      "https://snowy-hat-c141.laryltrends.workers.dev/create-order",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: cart.map(item => ({
+            id: item.id,
+            qty: item.qty
+          }))
+        })
+      }
+    );
+
+    const order = await orderResponse.json();
+
+    if (!orderResponse.ok) {
+      throw new Error(order.error || "Could not create payment order.");
+    }
+
+    const options = {
+      key: order.key_id,
+      amount: order.amount,
+      currency: order.currency,
+      name: "LARYL",
+      description: "Handmade jewellery order",
+      order_id: order.order_id,
+
+      prefill: {
+        name: name,
+        contact: phone
+      },
+
+      notes: {
+        delivery_address: address,
+        district: district
+      },
+
+      theme: {
+        color: "#9a6c91"
+      },
+
+      handler: async function (payment) {
+        button.textContent = "VERIFYING PAYMENT...";
+
+        try {
+          const verifyResponse = await fetch(
+            "https://snowy-hat-c141.laryltrends.workers.dev/verify-payment",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payment)
+            }
+          );
+
+          const result = await verifyResponse.json();
+
+          if (!verifyResponse.ok || !result.verified) {
+            throw new Error("Payment verification failed.");
+          }
+
+          alert(
+            "Thank you for shopping with LARYL, " +
+            name +
+            "! Your payment has been verified successfully."
+          );
+
+          cart = [];
+          updateCart();
+          closeCart();
+          document.getElementById("checkoutForm").reset();
+
+        } catch (error) {
+          alert(
+            "We could not verify your payment yet. " +
+            "Please contact LARYL with your payment ID: " +
+            payment.razorpay_payment_id
+          );
+        } finally {
+          button.disabled = false;
+          button.textContent = "PAY SECURELY";
+        }
+      },
+
+      modal: {
+        ondismiss: function () {
+          button.disabled = false;
+          button.textContent = "PAY SECURELY";
+        }
+      }
+    };
+
+    const checkout = new Razorpay(options);
+
+    checkout.on("payment.failed", function (failure) {
+      alert(
+        "Payment was not completed. " +
+        (failure.error.description || "Please try again.")
+      );
+      button.disabled = false;
+      button.textContent = "PAY SECURELY";
+    });
+
+    checkout.open();
+
+  } catch (error) {
+    alert(error.message || "Something went wrong. Please try again.");
+    button.disabled = false;
+    button.textContent = "PAY SECURELY";
+  }
+}
+
 renderProducts();updateCart();
 </script>
 </body></html>
