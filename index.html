@@ -86,7 +86,7 @@ input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);borde
 <div class="drawer-head"><h2>Your bag</h2><button class="close" onclick="closeCart()">×</button></div>
 <div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
 <div class="small">Prepaid orders only. Delivery is currently available within Tamil Nadu. Shipping charges will be confirmed before payment.</div>
-<form id="checkoutForm" onsaubmit="placeOrder(event)">
+<form id="checkoutForm" onsubmit="placeOrder(event)">
 <label>Your name<input id="customerName" required autocomplete="name" placeholder="Name"></label>
 <label>Mobile number<input id="customerPhone" required inputmode="tel" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"></label>
 <label>Delivery address<textarea id="customerAddress" required rows="3" placeholder="House, street, area, city, PIN code"></textarea></label>
