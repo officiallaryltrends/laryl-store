@@ -20,14 +20,85 @@
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
-.topbar{text-align:center;background:#6d5268;color:white;padding:9px 14px;font:12px Arial,sans-serif;letter-spacing:.08em}
-header{position:sticky;top:0;z-index:5;background:#fffaf7ed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{
+text-align:center;
+background:#481d35;
+color:#e8c995;
+padding:11px 14px;
+font:600 11px Arial,sans-serif;
+letter-spacing:.13em;
+}
+header{
+position:sticky;
+top:0;
+z-index:5;
+background:#faf6f0;
+border-bottom:1px solid #e5d5d9;
+box-shadow:0 3px 15px rgba(53,23,39,.07);
+}
 .nav{max-width:1160px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-size:31px;letter-spacing:.13em;font-weight:bold;text-decoration:none;color:var(--ink)}
-.navlinks{display:flex;gap:22px;align-items:center;font:13px Arial,sans-serif}.navlinks a{color:var(--ink);text-decoration:none}
-.cartbtn,.primary{border:0;border-radius:999px;background:var(--ink);color:white;padding:12px 19px;font:13px Arial,sans-serif}
-.hero{max-width:1160px;margin:28px auto 54px;padding:0 22px}
-.hero-inner{min-height:410px;border-radius:26px;background:linear-gradient(115deg,#f7e6ed,#eee9fa 58%,#f9efe9);display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}
+.logo{
+font-family:Georgia,serif;
+font-size:34px;
+letter-spacing:.18em;
+font-weight:bold;
+text-decoration:none;
+color:var(--burgundy);
+}
+.navlinks{
+display:flex;
+gap:28px;
+align-items:center;
+font:600 12px Arial,sans-serif;
+letter-spacing:.08em;
+}
+.navlinks a{
+color:var(--burgundy);
+text-decoration:none;
+transition:.2s;
+}
+.navlinks a:hover{
+color:var(--gold);
+}
+.navlinks{
+display:flex;
+gap:28px;
+align-items:center;
+font:600 12px Arial,sans-serif;
+letter-spacing:.08em;
+}
+.navlinks a{
+color:var(--burgundy);
+text-decoration:none;
+transition:.2s;
+}
+.navlinks a:hover{
+color:var(--gold);
+}
+.cartbtn,.primary{
+border:1px solid var(--burgundy);
+border-radius:4px;
+background:var(--burgundy);
+color:#fff;
+padding:13px 22px;
+font:600 12px Arial,sans-serif;
+letter-spacing:.08em;
+transition:.25s;
+}
+.cartbtn:hover,.primary:hover{
+background:var(--gold);
+border-color:var(--gold);
+color:#351727;
+}
+ .hero{max-width:1160px;margin:28px auto 54px;padding:0 22px}
+.hero-inner{
+min-height:460px;
+border-radius:12px;
+background:linear-gradient(115deg,#ead8c8,#f7eee5 55%,#e8d4dc);
+display:grid;
+grid-template-columns:1.05fr .95fr;
+overflow:hidden;
+}
 .hero-copy{padding:65px 7%;display:flex;flex-direction:column;justify-content:center}
 .eyebrow{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 h1{font-size:clamp(42px,6vw,72px);line-height:.98;font-weight:normal;margin:18px 0}
@@ -40,8 +111,25 @@ h1{font-size:clamp(42px,6vw,72px);line-height:.98;font-weight:normal;margin:18px
 h2{font-size:36px;font-weight:normal;margin:7px 0}
 .section-head p{font:13px Arial,sans-serif;color:var(--muted);margin:0}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.product{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.product-art{aspect-ratio:1.08/1;display:grid;place-items:center;background:linear-gradient(145deg,#f7e9ef,#eeeafa);font-size:75px}
+.product{
+background:#fff;
+border:1px solid #e5d5d9;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(72,29,53,.06);
+transition:transform .25s,box-shadow .25s;
+}
+.product:hover{
+transform:translateY(-5px);
+box-shadow:0 12px 28px rgba(72,29,53,.12);
+}
+.product-art{
+aspect-ratio:1/1;
+display:grid;
+place-items:center;
+background:linear-gradient(145deg,#f5e8df,#ead9df);
+font-size:82px;
+}
 .product:nth-child(3n+2) .product-art{background:linear-gradient(145deg,#f9eee5,#f4e2ec)}
 .product:nth-child(3n) .product-art{background:linear-gradient(145deg,#eeebfa,#f9eaf0)}
 .product-info{padding:17px}
@@ -53,7 +141,14 @@ h2{font-size:36px;font-weight:normal;margin:7px 0}
 .add:hover{background:var(--ink);color:white}
 .note{background:#f4edf5;border-radius:20px;padding:28px;text-align:center;color:#6e5b6a}
 .note h2{font-size:29px}
-footer{background:#f1e9f0;padding:36px 22px;text-align:center;color:#6e5b6a;font:13px/1.8 Arial,sans-serif}
+footer{
+background:#351727;
+padding:45px 22px;
+text-align:center;
+color:#f4e5d8;
+font:13px/2 Arial,sans-serif;
+border-top:3px solid #c6a064;
+}
 .drawer-backdrop{position:fixed;inset:0;background:#241b2488;z-index:9;display:none}
 .drawer{position:fixed;right:0;top:0;height:100%;width:min(440px,100%);background:#fffaf7;z-index:10;padding:24px;overflow:auto;transform:translateX(105%);transition:.25s}
 .drawer.open{transform:translateX(0)}.drawer-backdrop.show{display:block}
@@ -72,7 +167,9 @@ input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);borde
 </style>
 </head>
 <body>
-<div class="topbar">HANDMADE WITH LOVE · SHIPPING WITHIN TAMIL NADU ONLY</div>
+<div class="topbar">
+  ✨ WELCOME TO LARYL · EXCLUSIVE DESIGNS · SECURE ONLINE PAYMENTS · SHOP NOW
+</div>
 <header><nav class="nav">
 <a class="logo" href="#">LARYL<span style="color:#b78cac">.</span></a>
 <div class="navlinks"><a href="#shop">SHOP</a><a href="#story">OUR STORY</a><a href="#contact">CONTACT</a></div>
