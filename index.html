@@ -336,19 +336,37 @@ input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);borde
 // OWNER SETUP: replace these sample products, prices, WhatsApp number and Instagram handle.
 const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Example: 919876543210 (country code + number, no + sign)
 const PRODUCTS = [
- {id:1,name:"Daisy Bead Earrings",desc:"A cheerful floral pair, assembled by hand.",price:199,emoji:"🌼"},
- {id:2,name:"Pastel Bead Earrings",desc:"Soft pastel colours for everyday styling.",price:179,emoji:"🩷"},
- {id:3,name:"Rainbow Bead Bracelet",desc:"A colourful little accent for your wrist.",price:149,emoji:"🌈"},
- {id:4,name:"Pearl & Bead Earrings",desc:"A delicate handmade statement pair.",price:229,emoji:"🤍"},
- {id:5,name:"Colour Pop Bracelet",desc:"Bright beads, playful everyday style.",price:159,emoji:"💜"},
- {id:6,name:"Custom Bead Pair",desc:"Ask us about colours and custom options.",price:249,emoji:"✨"}
+const PRODUCTS = [
+ {
+  id:1,
+  name:"White Moonstone Heart Jewellery Set",
+  desc:"Matching heart pendant necklace and earrings.",
+  price:199,
+  image:"white moon stone heart set 1.jpeg",
+  images:[
+   "white moon stone heart set 1.jpeg",
+   "white moon stone heart earring.jpeg",
+   "white moon stone heart  chain.jpeg"
+  ]
+ }
 ];
 let cart=[];
 const money=n=>"₹"+n.toLocaleString("en-IN");
 function renderProducts(){
   const html = PRODUCTS.map(p=>`
     <article class="product">
-      <div class="product-art">${p.emoji}</div>
+      <img id="productImage${p.id}"
+        src="${encodeURI(p.images[0])}"
+        style="width:100%;aspect-ratio:1/1;object-fit:cover;">
+
+      <div style="display:flex;gap:8px;padding:10px;">
+        ${p.images.map(img=>`
+          <img src="${encodeURI(img)}"
+            onclick="document.getElementById('productImage${p.id}').src=encodeURI('${img}')"
+            style="width:65px;height:65px;object-fit:cover;cursor:pointer;border:1px solid #c6a064;">
+        `).join("")}
+      </div>
+
       <div class="product-info">
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
@@ -361,8 +379,8 @@ function renderProducts(){
   `).join("");
 
   ["products","womenProducts","menProducts","kidsProducts"].forEach(id=>{
-    const section = document.getElementById(id);
-    if(section) section.innerHTML = html;
+    const section=document.getElementById(id);
+    if(section) section.innerHTML=html;
   });
 }
 function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});updateCart();openCart()}
