@@ -60,6 +60,21 @@ transition:.2s;
 .navlinks a:hover{
 color:var(--gold);
 }
+
+ .account-link{
+color:var(--burgundy);
+text-decoration:none;
+font:600 12px Arial,sans-serif;
+letter-spacing:.08em;
+border:1px solid var(--gold);
+padding:11px 15px;
+border-radius:4px;
+white-space:nowrap;
+}
+.account-link:hover{
+background:var(--burgundy);
+color:white;
+}
 .navlinks{
 display:flex;
 gap:28px;
@@ -172,7 +187,14 @@ input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);borde
 </div>
 <header><nav class="nav">
 <a class="logo" href="#">LARYL<span style="color:#b78cac">.</span></a>
-<div class="navlinks"><a href="#shop">SHOP</a><a href="#story">OUR STORY</a><a href="#contact">CONTACT</a></div>
+<div class="navlinks">
+<a href="#shop">SHOP</a>
+<a href="#women">WOMEN</a>
+<a href="#men">MEN</a>
+<a href="#kids">KIDS</a>
+<a href="#contact">CONTACT</a>
+</div>
+<a href="account.html" class="account-link">👤 ACCOUNT</a>
 <button class="cartbtn" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button>
 </nav></header>
 <main>
