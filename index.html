@@ -5,7 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Laryl — handmade beaded jewellery and earrings, made with love">
 <title>LARYL | Handmade Jewellery</title>
-<style>
+.category-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+margin-top:25px;
+}
+.category-card{
+display:block;
+text-align:center;
+text-decoration:none;
+color:var(--burgundy);
+background:#fff;
+border:1px solid var(--line);
+border-radius:10px;
+overflow:hidden;
+transition:.25s;
+}
+.category-card:hover{
+transform:translateY(-5px);
+}
+.category-image{
+min-height:220px;
+display:grid;
+place-items:center;
+font-size:85px;
+background:linear-gradient(135deg,#ead8c8,#f2e4e8);
+}
+.category-card h3{
+letter-spacing:3px;
+margin:18px 0 5px;
+}
+.category-card p{
+font-size:13px;
+color:var(--muted);
+margin:0 0 20px;
+}
+@media(max-width:720px){
+.category-grid{grid-template-columns:1fr;gap:15px}
+.category-image{min-height:150px}
+}
+ <style>
 :root{
 --ink:#351727;
 --muted:#76616b;
@@ -204,6 +244,35 @@ input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);borde
 <a class="primary" href="#shop" style="text-decoration:none;width:max-content">EXPLORE THE COLLECTION</a></div>
 <div class="hero-art"><div class="art-card"><span>✿</span></div></div>
 </div></section>
+ <section class="section" id="categories">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">EXPLORE LARYL</div>
+      <h2>Shop by Category</h2>
+    </div>
+    <p>Discover something beautiful for everyone.</p>
+  </div>
+
+  <div class="category-grid">
+    <a href="#women" class="category-card">
+      <div class="category-image">👗</div>
+      <h3>WOMEN</h3>
+      <p>Explore the collection</p>
+    </a>
+
+    <a href="#men" class="category-card">
+      <div class="category-image">⌚</div>
+      <h3>MEN</h3>
+      <p>Explore the collection</p>
+    </a>
+
+    <a href="#kids" class="category-card">
+      <div class="category-image">🎀</div>
+      <h3>KIDS</h3>
+      <p>Explore the collection</p>
+    </a>
+  </div>
+</section>
 <section class="section" id="shop"><div class="section-head"><div><div class="eyebrow">THE LARYL COLLECTION</div><h2>Made to make you smile.</h2></div><p>Small-batch · Handmade · Full of colour</p></div>
 <div class="grid" id="products"></div></section>
 <section class="section" id="story"><div class="note"><div class="eyebrow">A little about us</div><h2>Made by hand, chosen with love.</h2><p style="font:14px/1.8 Arial,sans-serif;max-width:650px;margin:auto">LARYL is a modern jewellery and accessories boutique offering beautiful collections for women, men and kids. Every piece is assembled with care. Thank you for supporting a small creative business.</p></div></section>
