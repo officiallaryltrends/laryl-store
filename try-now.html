@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRY NOW | LARYL</title>
+<title>TRY NOW | LARYL</title>f
 
 <style>
 :root{
@@ -400,19 +400,6 @@ footer{
 
   <h3>Select a Garment</h3>
 
-  <label for="garment">Choose garment</label>
-  <select id="garment">
-    <option value="">Select a garment</option>
-    <option>Dress</option>
-    <option>Top</option>
-    <option>Shirt</option>
-    <option>Kurti</option>
-    <option>Jeans</option>
-    <option>Trousers</option>
-    <option>Skirt</option>
-    <option>Other</option>
-  </select>
-
   <label for="garmentSize">Your preferred garment size</label>
   <select id="garmentSize">
     <option value="">Select size</option>
@@ -500,19 +487,6 @@ function loadSelectedProduct() {
 
   const garmentSelect = document.getElementById("garment");
 
-  let option = Array.from(garmentSelect.options).find(
-    item => item.value === productName
-  );
-
-  if (!option) {
-    option = document.createElement("option");
-    option.value = productName;
-    option.textContent = productName;
-    garmentSelect.appendChild(option);
-  }
-
-  garmentSelect.value = productName;
-}
 
 function changeGarment() {
   window.location.href = "index.html";
@@ -591,10 +565,10 @@ function showSelection() {
     ? document.getElementById("bodyShape").value
     : document.getElementById("clothingSize").value;
 
-  const garment = document.getElementById("garment").value;
+
   const garmentSize = document.getElementById("garmentSize").value;
 
-  if (!profile || !garment || !garmentSize) {
+ if (!profile || !garmentSize) {
     alert("Please select your model profile, garment and preferred size.");
     return;
   }
@@ -617,7 +591,7 @@ function showSelection() {
   const details = [
     ["Model selection", profile],
     ["Skin tone", selectedTone || "Not selected"],
-    ["Garment", garment],
+    ["Selected garment", selectedProductName || "Not selected"],
     ["Preferred size", garmentSize],
     ["Bust / Chest", bust ? bust + " inches" : "Not provided"],
     ["Waist", waist ? waist + " inches" : "Not provided"],
