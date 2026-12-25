@@ -856,28 +856,59 @@ function renderProducts(){
 }
 
 function tryProduct(id){
-  
-function tryProduct(id){
+ 
+function tryProduct(id) {
   const p = ALL_PRODUCTS.find(item => item.id === id);
   if (!p) return;
 
-  // Determine the garment category
-  let gender = "unisex";
+  const sizeCharts = {
+    women: [
+      {size:"XS",bustMin:76,bustMax:81,waistMin:60,waistMax:65,hipMin:84,hipMax:89},
+      {size:"S",bustMin:82,bustMax:87,waistMin:66,waistMax:71,hipMin:90,hipMax:95},
+      {size:"M",bustMin:88,bustMax:93,waistMin:72,waistMax:77,hipMin:96,hipMax:101},
+      {size:"L",bustMin:94,bustMax:99,waistMin:78,waistMax:83,hipMin:102,hipMax:107},
+      {size:"XL",bustMin:100,bustMax:107,waistMin:84,waistMax:91,hipMin:108,hipMax:115},
+      {size:"XXL",bustMin:108,bustMax:115,waistMin:92,waistMax:99,hipMin:116,hipMax:123},
+      {size:"XXXL",bustMin:116,bustMax:123,waistMin:100,waistMax:107,hipMin:124,hipMax:131},
+      {size:"XXXXL",bustMin:124,bustMax:131,waistMin:108,waistMax:115,hipMin:132,hipMax:139},
+      {size:"XXXXXL",bustMin:132,bustMax:139,waistMin:116,waistMax:123,hipMin:140,hipMax:147}
+    ],
+    men: [
+      {size:"XS",bustMin:84,bustMax:89,waistMin:70,waistMax:75,hipMin:86,hipMax:91},
+      {size:"S",bustMin:90,bustMax:95,waistMin:76,waistMax:81,hipMin:92,hipMax:97},
+      {size:"M",bustMin:96,bustMax:101,waistMin:82,waistMax:87,hipMin:98,hipMax:103},
+      {size:"L",bustMin:102,bustMax:107,waistMin:88,waistMax:93,hipMin:104,hipMax:109},
+      {size:"XL",bustMin:108,bustMax:115,waistMin:94,waistMax:101,hipMin:110,hipMax:117},
+      {size:"XXL",bustMin:116,bustMax:123,waistMin:102,waistMax:109,hipMin:118,hipMax:125},
+      {size:"XXXL",bustMin:124,bustMax:131,waistMin:110,waistMax:117,hipMin:126,hipMax:133},
+      {size:"XXXXL",bustMin:132,bustMax:139,waistMin:118,waistMax:125,hipMin:134,hipMax:141},
+      {size:"XXXXXL",bustMin:140,bustMax:147,waistMin:126,waistMax:133,hipMin:142,hipMax:149}
+    ],
+    kids: [
+      {size:"XS",bustMin:54,bustMax:58,waistMin:52,waistMax:56,hipMin:58,hipMax:62},
+      {size:"S",bustMin:59,bustMax:63,waistMin:57,waistMax:61,hipMin:63,hipMax:67},
+      {size:"M",bustMin:64,bustMax:68,waistMin:62,waistMax:66,hipMin:68,hipMax:72},
+      {size:"L",bustMin:69,bustMax:73,waistMin:67,waistMax:71,hipMin:73,hipMax:77},
+      {size:"XL",bustMin:74,bustMax:78,waistMin:72,waistMax:76,hipMin:78,hipMax:82}
+    ]
+  };
 
-  if (p.category === "women") {
-    gender = "female";
-  } else if (p.category === "men") {
-    gender = "male";
-  }
+  const category = ["women","men","kids"].includes(p.category)
+    ? p.category
+    : "women";
 
-  const url =
-    "try-now.html?product=" + encodeURIComponent(p.id) +
+  const gender = category === "women" ? "female"
+    : category === "men" ? "male" : "unisex";
+
+  const url = "try-now.html?product=" + encodeURIComponent(p.id) +
     "&name=" + encodeURIComponent(p.name) +
     "&image=" + encodeURIComponent(p.image) +
-    "&gender=" + encodeURIComponent(gender);
+    "&gender=" + encodeURIComponent(gender) +
+    "&chart=" + encodeURIComponent(JSON.stringify(sizeCharts[category]));
 
   window.location.href = url;
 }
+
 
 
 function addToCart(id){
