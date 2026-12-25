@@ -856,15 +856,29 @@ function renderProducts(){
 }
 
 function tryProduct(id){
-  const p=ALL_PRODUCTS.find(item=>item.id===id);
-  if(!p)return;
+  
+function tryProduct(id){
+  const p = ALL_PRODUCTS.find(item => item.id === id);
+  if (!p) return;
 
-  const url="try-now.html?product="+encodeURIComponent(p.id)+
-    "&name="+encodeURIComponent(p.name)+
-    "&image="+encodeURIComponent(p.image);
+  // Determine the garment category
+  let gender = "unisex";
 
-  window.location.href=url;
+  if (p.category === "women") {
+    gender = "female";
+  } else if (p.category === "men") {
+    gender = "male";
+  }
+
+  const url =
+    "try-now.html?product=" + encodeURIComponent(p.id) +
+    "&name=" + encodeURIComponent(p.name) +
+    "&image=" + encodeURIComponent(p.image) +
+    "&gender=" + encodeURIComponent(gender);
+
+  window.location.href = url;
 }
+
 
 function addToCart(id){
   const p=ALL_PRODUCTS.find(item=>item.id===id);
