@@ -1,251 +1,471 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Laryl — handmade beaded jewellery and earrings, made with love">
-<title>LARYL | Handmade Jewellery</title>
+<meta name="description" content="LARYL - Fashion, garments and handmade jewellery for everyone.">
+<title>LARYL | Fashion & Jewellery</title>
 
- <style>
-.category-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:22px;
-margin-top:25px;
+<style>
+:root{
+  --ink:#351727;
+  --muted:#76616b;
+  --cream:#faf6f0;
+  --accent:#762c4b;
+  --line:#e5d5d9;
+  --gold:#c6a064;
+  --burgundy:#481d35;
+  --white:#ffffff;
 }
-.category-card{
-display:block;
-text-align:center;
-text-decoration:none;
-color:var(--burgundy);
-background:#fff;
-border:1px solid var(--line);
-border-radius:10px;
-overflow:hidden;
-transition:.25s;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
 }
-.category-card:hover{
-transform:translateY(-5px);
-}
-.category-image{
-min-height:220px;
-display:grid;
-place-items:center;
-font-size:85px;
-background:linear-gradient(135deg,#ead8c8,#f2e4e8);
-}
-.category-card h3{
-letter-spacing:3px;
-margin:18px 0 5px;
-}
-.category-card p{
-font-size:13px;
-color:var(--muted);
-margin:0 0 20px;
-}
-@media(max-width:720px){
-.category-grid{grid-template-columns:1fr;gap:15px}
-.category-image{min-height:150px}
-}
-  :root{
---ink:#351727;
---muted:#76616b;
---pink:#f2e4e8;
---lav:#eee5e9;
---cream:#faf6f0;
---accent:#762c4b;
---line:#e5d5d9;
---white:#ffffff;
---gold:#c6a064;
---burgundy:#481d35;
-}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+
 .topbar{
-text-align:center;
-background:#481d35;
-color:#e8c995;
-padding:11px 14px;
-font:600 11px Arial,sans-serif;
-letter-spacing:.13em;
-}
-header{
-position:sticky;
-top:0;
-z-index:5;
-background:#faf6f0;
-border-bottom:1px solid #e5d5d9;
-box-shadow:0 3px 15px rgba(53,23,39,.07);
-}
-.nav{max-width:1160px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{
-font-family:Georgia,serif;
-font-size:34px;
-letter-spacing:.18em;
-font-weight:bold;
-text-decoration:none;
-color:var(--burgundy);
-}
-.navlinks{
-display:flex;
-gap:28px;
-align-items:center;
-font:600 12px Arial,sans-serif;
-letter-spacing:.08em;
-}
-.navlinks a{
-color:var(--burgundy);
-text-decoration:none;
-transition:.2s;
-}
-.navlinks a:hover{
-color:var(--gold);
+  text-align:center;
+  background:var(--burgundy);
+  color:#e8c995;
+  padding:11px;
+  font:600 11px Arial,sans-serif;
+  letter-spacing:.12em;
 }
 
- .account-link{
-color:var(--burgundy);
-text-decoration:none;
-font:600 12px Arial,sans-serif;
-letter-spacing:.08em;
-border:1px solid var(--gold);
-padding:11px 15px;
-border-radius:4px;
-white-space:nowrap;
+header{
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:var(--cream);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 3px 15px #35172712;
 }
-.account-link:hover{
-background:var(--burgundy);
-color:white;
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:15px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.logo{
+  font-size:34px;
+  letter-spacing:.18em;
+  font-weight:bold;
+  text-decoration:none;
+  color:var(--burgundy);
+  white-space:nowrap;
 }
 .navlinks{
-display:flex;
-gap:28px;
-align-items:center;
-font:600 12px Arial,sans-serif;
-letter-spacing:.08em;
+  display:flex;
+  gap:22px;
+  align-items:center;
+  flex-wrap:wrap;
 }
 .navlinks a{
-color:var(--burgundy);
-text-decoration:none;
-transition:.2s;
+  color:var(--burgundy);
+  text-decoration:none;
+  font:600 11px Arial,sans-serif;
+  letter-spacing:.07em;
 }
-.navlinks a:hover{
-color:var(--gold);
+.navlinks a:hover{color:var(--gold)}
+.account-link{
+  color:var(--burgundy);
+  text-decoration:none;
+  font:600 11px Arial,sans-serif;
+  border:1px solid var(--gold);
+  padding:10px 12px;
+  border-radius:4px;
+  white-space:nowrap;
 }
 .cartbtn,.primary{
-border:1px solid var(--burgundy);
-border-radius:4px;
-background:var(--burgundy);
-color:#fff;
-padding:13px 22px;
-font:600 12px Arial,sans-serif;
-letter-spacing:.08em;
-transition:.25s;
+  border:1px solid var(--burgundy);
+  border-radius:4px;
+  background:var(--burgundy);
+  color:white;
+  padding:12px 17px;
+  font:600 11px Arial,sans-serif;
+  letter-spacing:.06em;
 }
 .cartbtn:hover,.primary:hover{
-background:var(--gold);
-border-color:var(--gold);
-color:#351727;
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--ink);
 }
- .hero{max-width:1160px;margin:28px auto 54px;padding:0 22px}
+
+.hero{
+  max-width:1200px;
+  margin:28px auto 55px;
+  padding:0 22px;
+}
 .hero-inner{
-min-height:460px;
-border-radius:12px;
-background:linear-gradient(115deg,#ead8c8,#f7eee5 55%,#e8d4dc);
-display:grid;
-grid-template-columns:1.05fr .95fr;
-overflow:hidden;
+  min-height:440px;
+  border-radius:12px;
+  background:linear-gradient(115deg,#ead8c8,#f7eee5 55%,#e8d4dc);
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  overflow:hidden;
 }
-.hero-copy{padding:65px 7%;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{font:11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:clamp(42px,6vw,72px);line-height:.98;font-weight:normal;margin:18px 0}
-.hero p{font-size:17px;line-height:1.7;color:#6e5b6a;max-width:420px}
-.hero-art{display:grid;place-items:center;padding:28px}
-.art-card{width:min(100%,390px);aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#f5d8e7 9% 35%,#d9c8ee 36% 65%,#f7e8ef 66%);display:grid;place-items:center;box-shadow:0 22px 60px #8b668322}
-.art-card span{font-size:110px;filter:drop-shadow(0 8px 8px #8b668344)}
-.section{max-width:1160px;margin:0 auto 65px;padding:0 22px}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:16px}
-h2{font-size:36px;font-weight:normal;margin:7px 0}
-.section-head p{font:13px Arial,sans-serif;color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.hero-copy{
+  padding:60px 8%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.eyebrow{
+  font:11px Arial,sans-serif;
+  letter-spacing:.2em;
+  color:var(--muted);
+}
+h1{
+  font-size:clamp(42px,6vw,70px);
+  line-height:1;
+  font-weight:normal;
+  margin:18px 0;
+}
+.hero p{
+  font:16px/1.8 Arial,sans-serif;
+  color:#6e5b6a;
+  max-width:430px;
+}
+.hero-art{
+  display:grid;
+  place-items:center;
+  padding:30px;
+}
+.hero-circle{
+  width:min(100%,360px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0 8%,#f5d8e7 9% 35%,#d9c8ee 36% 65%,#f7e8ef 66%);
+  display:grid;
+  place-items:center;
+  font-size:110px;
+  box-shadow:0 22px 60px #8b668322;
+}
+
+.section{
+  max-width:1200px;
+  margin:0 auto 65px;
+  padding:0 22px;
+}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin-bottom:23px;
+}
+h2{
+  font-size:35px;
+  font-weight:normal;
+  margin:8px 0;
+}
+.section-head p{
+  font:13px Arial,sans-serif;
+  color:var(--muted);
+}
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.category-card{
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  color:var(--burgundy);
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  transition:.25s;
+}
+.category-card:hover{transform:translateY(-5px)}
+.category-image{
+  min-height:180px;
+  display:grid;
+  place-items:center;
+  font-size:75px;
+  background:linear-gradient(135deg,#ead8c8,#f2e4e8);
+}
+.category-card h3{
+  letter-spacing:2px;
+  margin:17px 0 5px;
+}
+.category-card p{
+  font:12px Arial,sans-serif;
+  color:var(--muted);
+  margin:0 0 18px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
 .product{
-background:#fff;
-border:1px solid #e5d5d9;
-border-radius:10px;
-overflow:hidden;
-box-shadow:0 5px 20px rgba(72,29,53,.06);
-transition:transform .25s,box-shadow .25s;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 5px 20px #481d3509;
+  transition:.25s;
 }
 .product:hover{
-transform:translateY(-5px);
-box-shadow:0 12px 28px rgba(72,29,53,.12);
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px #481d3518;
 }
 .product-art{
-aspect-ratio:1/1;
-display:grid;
-place-items:center;
-background:linear-gradient(145deg,#f5e8df,#ead9df);
-font-size:82px;
+  aspect-ratio:4/5;
+  width:100%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#f5e8df,#ead9df);
+  font-size:75px;
+  overflow:hidden;
 }
-.product:nth-child(3n+2) .product-art{background:linear-gradient(145deg,#f9eee5,#f4e2ec)}
-.product:nth-child(3n) .product-art{background:linear-gradient(145deg,#eeebfa,#f9eaf0)}
-.product-info{padding:17px}
-.product-info h3{font-size:20px;font-weight:normal;margin:0 0 7px}
-.product-info p{font:13px/1.5 Arial,sans-serif;color:var(--muted);min-height:38px}
-.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.price{font: bold 16px Arial,sans-serif}
-.add{border:1px solid var(--ink);background:white;color:var(--ink);border-radius:999px;padding:9px 14px;font:12px Arial,sans-serif}
-.add:hover{background:var(--ink);color:white}
-.note{background:#f4edf5;border-radius:20px;padding:28px;text-align:center;color:#6e5b6a}
+.product-art img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.product-info{padding:15px}
+.product-info h3{
+  font-size:18px;
+  font-weight:normal;
+  margin:0 0 8px;
+}
+.product-info p{
+  font:12px/1.6 Arial,sans-serif;
+  color:var(--muted);
+  min-height:36px;
+}
+.price{
+  font:bold 16px Arial,sans-serif;
+}
+.product-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
+.add,.try-btn{
+  border:1px solid var(--burgundy);
+  border-radius:30px;
+  padding:9px 13px;
+  font:600 11px Arial,sans-serif;
+}
+.add{
+  background:var(--burgundy);
+  color:white;
+}
+.try-btn{
+  background:white;
+  color:var(--burgundy);
+}
+.add:hover,.try-btn:hover{
+  background:var(--gold);
+  color:var(--ink);
+  border-color:var(--gold);
+}
+.sample-label{
+  display:inline-block;
+  margin-top:8px;
+  font:10px Arial,sans-serif;
+  color:#8b6b36;
+  letter-spacing:.08em;
+}
+.note{
+  background:#f4edf5;
+  border-radius:18px;
+  padding:30px;
+  text-align:center;
+  color:#6e5b6a;
+}
 .note h2{font-size:29px}
+
 footer{
-background:#351727;
-padding:45px 22px;
-text-align:center;
-color:#f4e5d8;
-font:13px/2 Arial,sans-serif;
-border-top:3px solid #c6a064;
+  background:var(--ink);
+  padding:42px 20px;
+  text-align:center;
+  color:#f4e5d8;
+  font:13px/2 Arial,sans-serif;
+  border-top:3px solid var(--gold);
 }
-.drawer-backdrop{position:fixed;inset:0;background:#241b2488;z-index:9;display:none}
-.drawer{position:fixed;right:0;top:0;height:100%;width:min(440px,100%);background:#fffaf7;z-index:10;padding:24px;overflow:auto;transform:translateX(105%);transition:.25s}
-.drawer.open{transform:translateX(0)}.drawer-backdrop.show{display:block}
-.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:transparent;font-size:26px}
-.cartline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:13px 0;font:14px Arial,sans-serif}
-.qty button{border:1px solid var(--line);background:white;border-radius:50%;width:25px;height:25px}
-.total{display:flex;justify-content:space-between;font:bold 17px Arial,sans-serif;padding:18px 0}
-form{display:grid;gap:10px;margin-top:12px}label{font:12px Arial,sans-serif;color:var(--muted)}
-input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:14px Arial,sans-serif}
-.small{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
-.paybox{background:#f3edf6;border-radius:13px;padding:14px;margin-top:12px}
-.paybox strong{font:13px Arial,sans-serif}.paybox p{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
+
+.drawer-backdrop{
+  position:fixed;
+  inset:0;
+  background:#241b2488;
+  z-index:9;
+  display:none;
+}
+.drawer-backdrop.show{display:block}
+.drawer{
+  position:fixed;
+  right:0;
+  top:0;
+  height:100%;
+  width:min(440px,100%);
+  background:#fffaf7;
+  z-index:10;
+  padding:24px;
+  overflow:auto;
+  transform:translateX(105%);
+  transition:.25s;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.close{
+  border:0;
+  background:transparent;
+  font-size:26px;
+}
+.cartline{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid var(--line);
+  padding:13px 0;
+  font:13px Arial,sans-serif;
+}
+.qty button{
+  border:1px solid var(--line);
+  background:white;
+  border-radius:50%;
+  width:25px;
+  height:25px;
+}
+.total{
+  display:flex;
+  justify-content:space-between;
+  font:bold 17px Arial,sans-serif;
+  padding:18px 0;
+}
+form{
+  display:grid;
+  gap:10px;
+  margin-top:12px;
+}
+label{
+  font:12px Arial,sans-serif;
+  color:var(--muted);
+}
+input,textarea,select{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:white;
+  color:var(--ink);
+  font:14px Arial,sans-serif;
+}
+.small{
+  font:12px/1.6 Arial,sans-serif;
+  color:var(--muted);
+}
+.paybox{
+  background:#f3edf6;
+  border-radius:13px;
+  padding:14px;
+  margin-top:12px;
+}
+.paybox strong{font:13px Arial,sans-serif}
+.paybox p{
+  font:12px/1.6 Arial,sans-serif;
+  color:var(--muted);
+}
 .hidden{display:none!important}
-@media(max-width:720px){.navlinks{gap:12px}.navlinks a{display:none}.hero-inner{grid-template-columns:1fr}.hero-copy{padding:42px 28px 12px}.hero-art{padding:12px 30px 35px}.art-card{max-width:260px}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.product-info{padding:12px}.product-info h3{font-size:17px}.product-info p{font-size:12px}.section-head{display:block}.section-head p{margin-top:8px}}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.logo{font-size:26px}.cartbtn{padding:10px 13px}}
+
+@media(max-width:850px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .category-grid{grid-template-columns:repeat(2,1fr)}
+  .nav{flex-wrap:wrap}
+  .navlinks{order:3;width:100%;justify-content:center}
+}
+@media(max-width:600px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-copy{padding:40px 28px 10px}
+  .hero-art{padding:15px 30px 35px}
+  .hero-circle{max-width:240px}
+  .section-head{display:block}
+  .section-head p{margin-top:8px}
+  .logo{font-size:27px}
+  .navlinks{gap:13px}
+  .navlinks a{font-size:10px}
+  .account-link{padding:9px}
+  .cartbtn{padding:10px}
+  .product-info{padding:11px}
+  .product-info h3{font-size:16px}
+  .product-actions{gap:6px}
+  .add,.try-btn{padding:8px 10px;font-size:10px}
+  .category-image{min-height:130px;font-size:55px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="topbar">
-  ✨ WELCOME TO LARYL · EXCLUSIVE DESIGNS · SECURE ONLINE PAYMENTS · SHOP NOW
+  ✨ WELCOME TO LARYL · FASHION & JEWELLERY · SHOP THE COLLECTION
 </div>
-<header><nav class="nav">
-<a class="logo" href="#">LARYL<span style="color:#b78cac">.</span></a>
-<div class="navlinks">
-<a href="#shop">SHOP</a>
-<a href="#women">WOMEN</a>
-<a href="#men">MEN</a>
-<a href="#kids">KIDS</a>
-<a href="#contact">CONTACT</a>
-</div>
-<a href="account.html" class="account-link">👤 ACCOUNT</a>
-<button class="cartbtn" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button>
-</nav></header>
+
+<header>
+<nav class="nav">
+  <a class="logo" href="#">LARYL<span style="color:#b78cac">.</span></a>
+
+  <div class="navlinks">
+    <a href="#categories">SHOP</a>
+    <a href="#women">WOMEN</a>
+    <a href="#men">MEN</a>
+    <a href="#kids">KIDS</a>
+    <a href="#jewellery">JEWELLERY</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+
+  <a href="account.html" class="account-link">👤 ACCOUNT</a>
+  <button class="cartbtn" onclick="openCart()">
+    BAG (<span id="cartCount">0</span>)
+  </button>
+</nav>
+</header>
+
 <main>
-<section class="hero"><div class="hero-inner">
-<div class="hero-copy"><div class="eyebrow">Little things, lovely details</div><h1>Jewellery<br>with a little<br>more heart.</h1>
-<p>Hand-assembled beaded jewellery and earrings, thoughtfully made to add a little colour to your everyday.</p>
-<a class="primary" href="#shop" style="text-decoration:none;width:max-content">EXPLORE THE COLLECTION</a></div>
-<div class="hero-art"><div class="art-card"><span>✿</span></div></div>
-</div></section>
- <section class="section" id="categories">
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">FASHION · BEAUTY · LITTLE DETAILS</div>
+      <h1>Style that<br>feels like you.</h1>
+      <p>
+        Discover beautiful garments and lovely jewellery
+        for every day, every occasion and everyone.
+      </p>
+      <a class="primary" href="#categories"
+         style="text-decoration:none;width:max-content">
+        EXPLORE LARYL
+      </a>
+    </div>
+    <div class="hero-art">
+      <div class="hero-circle">✿</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="categories">
   <div class="section-head">
     <div>
       <div class="eyebrow">EXPLORE LARYL</div>
@@ -258,284 +478,631 @@ input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);borde
     <a href="#women" class="category-card">
       <div class="category-image">👗</div>
       <h3>WOMEN</h3>
-      <p>Explore the collection</p>
+      <p>Fashion & everyday styles</p>
     </a>
-
     <a href="#men" class="category-card">
-      <div class="category-image">⌚</div>
+      <div class="category-image">👔</div>
       <h3>MEN</h3>
-      <p>Explore the collection</p>
+      <p>Smart and casual styles</p>
     </a>
-
     <a href="#kids" class="category-card">
       <div class="category-image">🎀</div>
       <h3>KIDS</h3>
-      <p>Explore the collection</p>
+      <p>Comfortable little styles</p>
+    </a>
+    <a href="#jewellery" class="category-card">
+      <div class="category-image">💎</div>
+      <h3>JEWELLERY</h3>
+      <p>Handmade with love</p>
     </a>
   </div>
 </section>
- <section class="section" id="women">
+
+<section class="section" id="women">
   <div class="section-head">
     <div>
       <div class="eyebrow">LARYL WOMEN</div>
       <h2>Women's Collection</h2>
     </div>
-    <p>Beautiful pieces for every occasion.</p>
+    <p>Beautiful styles for every occasion.</p>
   </div>
-
   <div class="grid" id="womenProducts"></div>
 </section>
- <section class="section" id="men">
+
+<section class="section" id="men">
   <div class="section-head">
     <div>
       <div class="eyebrow">LARYL MEN</div>
       <h2>Men's Collection</h2>
     </div>
-    <p>Everyday accessories with style.</p>
+    <p>Smart looks for everyday life.</p>
   </div>
-  
   <div class="grid" id="menProducts"></div>
 </section>
- <section class="section" id="kids">
+
+<section class="section" id="kids">
   <div class="section-head">
     <div>
       <div class="eyebrow">LARYL KIDS</div>
       <h2>Kids' Collection</h2>
     </div>
-    <p>Colourful little accessories for kids.</p>
+    <p>Comfort and colour for little ones.</p>
   </div>
-
   <div class="grid" id="kidsProducts"></div>
 </section>
-<section class="section" id="shop"><div class="section-head"><div><div class="eyebrow">THE LARYL COLLECTION</div><h2>Made to make you smile.</h2></div><p>Small-batch · Handmade · Full of colour</p></div>
-<div class="grid" id="products"></div></section>
-<section class="section" id="story"><div class="note"><div class="eyebrow">A little about us</div><h2>Made by hand, chosen with love.</h2><p style="font:14px/1.8 Arial,sans-serif;max-width:650px;margin:auto">LARYL is a modern jewellery and accessories boutique offering beautiful collections for women, men and kids. Every piece is assembled with care. Thank you for supporting a small creative business.</p></div></section>
-<section class="section" id="contact"><div class="section-head"><div><div class="eyebrow">We're happy to help</div><h2>Contact LARYL</h2></div></div><p style="font:14px/1.8 Arial,sans-serif;color:var(--muted)">For product questions, custom requests or order updates, contact us through the WhatsApp link provided by the shop owner.</p></section>
+
+<section class="section" id="jewellery">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">LARYL JEWELLERY</div>
+      <h2>Made to make you smile.</h2>
+    </div>
+    <p>Handmade · Colourful · Full of love</p>
+  </div>
+  <div class="grid" id="products"></div>
+</section>
+
+<section class="section" id="story">
+  <div class="note">
+    <div class="eyebrow">A LITTLE ABOUT US</div>
+    <h2>Fashion chosen with love.</h2>
+    <p style="font:14px/1.8 Arial,sans-serif;max-width:680px;margin:auto">
+      LARYL brings together beautiful garments and handmade jewellery
+      for women, men and kids. Discover styles that make everyday
+      moments feel special.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">WE'RE HAPPY TO HELP</div>
+      <h2>Contact LARYL</h2>
+    </div>
+  </div>
+  <p style="font:14px/1.8 Arial,sans-serif;color:var(--muted)">
+    For product questions, custom requests or order updates,
+    please contact LARYL through WhatsApp.
+  </p>
+</section>
+
 </main>
-<footer>LARYL · Handmade jewellery<br>Currently delivering within Tamil Nadu only.<br><span>Instagram: Add your Instagram handle here</span><br><span>Shipping and returns: Please contact us before ordering for current policies.</span></footer>
+
+<footer>
+  LARYL · FASHION & JEWELLERY<br>
+  Currently delivering within Tamil Nadu.<br>
+  Instagram: Add your Instagram handle here.
+</footer>
 
 <div class="drawer-backdrop" id="backdrop" onclick="closeCart()"></div>
-<aside class="drawer" id="drawer" aria-label="Shopping bag">
-<div class="drawer-head"><h2>Your bag</h2><button class="close" onclick="closeCart()">×</button></div>
-<div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
-<div class="small">Prepaid orders only. Delivery is currently available within Tamil Nadu. Shipping charges will be confirmed before payment.</div>
-<form id="checkoutForm" onsubmit="placeOrder(event)">
-<label>Your name<input id="customerName" required autocomplete="name" placeholder="Name"></label>
-<label>Mobile number<input id="customerPhone" required inputmode="tel" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"></label>
-<label>Delivery address<textarea id="customerAddress" required rows="3" placeholder="House, street, area, city, PIN code"></textarea></label>
-<label>District<select id="district" required><option value="">Choose district</option><option>Chennai</option><option>Chengalpattu</option><option>Kancheepuram</option><option>Tiruvallur</option><option>Coimbatore</option><option>Madurai</option><option>Tiruchirappalli</option><option>Salem</option><option>Tirunelveli</option><option>Vellore</option><option>Other Tamil Nadu district</option></select></label>
-<div class="paybox">
-<strong>Secure online payment</strong>
-<p>Pay securely through Razorpay using UPI, cards and other available payment methods.</p>
-</div>
-<button class="primary" id="payButton" type="submit">PAY SECURELY</button>
-</form>
-</aside>
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script>
-// OWNER SETUP: replace these sample products, prices, WhatsApp number and Instagram handle.
-const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Example: 919876543210 (country code + number, no + sign)
-const PRODUCTS = [
-const PRODUCTS = [
- {
-  id:1,
-  name:"White Moonstone Heart Jewellery Set",
-  desc:"Matching heart pendant necklace and earrings.",
-  price:199,
-  image:"white moon stone heart set 1.jpeg",
-  images:[
-   "white moon stone heart set 1.jpeg",
-   "white moon stone heart earring.jpeg",
-   "white moon stone heart  chain.jpeg"
-  ]
- }
-];
-let cart=[];
-const money=n=>"₹"+n.toLocaleString("en-IN");
-function renderProducts(){
-  const html = PRODUCTS.map(p=>`
-    <article class="product">
-      <img id="productImage${p.id}"
-        src="${encodeURI(p.images[0])}"
-        style="width:100%;aspect-ratio:1/1;object-fit:cover;">
 
-      <div style="display:flex;gap:8px;padding:10px;">
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head">
+    <h2>Your bag</h2>
+    <button class="close" onclick="closeCart()">×</button>
+  </div>
+
+  <div id="cartItems"></div>
+  <div class="total">
+    <span>Subtotal</span>
+    <span id="cartTotal">₹0</span>
+  </div>
+
+  <div class="small">
+    Prepaid orders only. Delivery is currently available within Tamil Nadu.
+  </div>
+
+  <form id="checkoutForm" onsubmit="placeOrder(event)">
+    <label>Your name
+      <input id="customerName" required autocomplete="name" placeholder="Name">
+    </label>
+
+    <label>Mobile number
+      <input id="customerPhone" required inputmode="tel"
+        pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number">
+    </label>
+
+    <label>Delivery address
+      <textarea id="customerAddress" required rows="3"
+        placeholder="House, street, area, city, PIN code"></textarea>
+    </label>
+
+    <label>District
+      <select id="district" required>
+        <option value="">Choose district</option>
+        <option>Chennai</option>
+        <option>Chengalpattu</option>
+        <option>Kancheepuram</option>
+        <option>Tiruvallur</option>
+        <option>Coimbatore</option>
+        <option>Madurai</option>
+        <option>Tiruchirappalli</option>
+        <option>Salem</option>
+        <option>Tirunelveli</option>
+        <option>Vellore</option>
+        <option>Other Tamil Nadu district</option>
+      </select>
+    </label>
+
+    <div class="paybox">
+      <strong>Secure online payment</strong>
+      <p>Pay through Razorpay using UPI, cards and other available methods.</p>
+    </div>
+
+    <button class="primary" id="payButton" type="submit">
+      PAY SECURELY
+    </button>
+  </form>
+</aside>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+// LARYL PRODUCT CATALOGUE
+
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+// GARMENT PRODUCTS
+// Prices below are temporary sample prices.
+// Replace them with your actual selling prices.
+
+const GARMENT_PRODUCTS = [
+
+  // WOMEN
+  {
+    id:111,
+    category:"women",
+    name:"Floral Summer Dress",
+    desc:"Elegant everyday floral dress.",
+    price:799,
+    image:"",
+    emoji:"👗",
+    sizes:["XS","S","M","L","XL","XXL","XXXL","XXXXL","XXXXXL"]
+  },
+  {
+    id:112,
+    category:"women",
+    name:"Pastel Co-ord Set",
+    desc:"Comfortable and stylish matching set.",
+    price:999,
+    image:"",
+    emoji:"👚",
+    sizes:["XS","S","M","L","XL","XXL","XXXL","XXXXL","XXXXXL"]
+  },
+  {
+    id:113,
+    category:"women",
+    name:"Elegant Ethnic Kurti",
+    desc:"A lovely outfit for everyday wear.",
+    price:699,
+    image:"",
+    emoji:"🥻",
+    sizes:["XS","S","M","L","XL","XXL","XXXL","XXXXL","XXXXXL"]
+  },
+
+  // MEN
+  {
+    id:101,
+    category:"men",
+    name:"Ivory Kurta Set",
+    desc:"Classic ivory kurta with matching trousers.",
+    price:1299,
+    image:"men-ivory-kurta.jpg",
+    emoji:"👔",
+    sizes:["S","M","L","XL","XXL","XXXL","XXXXL","XXXXXL"]
+  },
+  {
+    id:102,
+    category:"men",
+    name:"Green Polo & Beige Trousers",
+    desc:"Smart casual polo and trouser combination.",
+    price:1099,
+    image:"men-green-polo.jpg",
+    emoji:"👕",
+    sizes:["S","M","L","XL","XXL","XXXL","XXXXL","XXXXXL"]
+  },
+  {
+    id:103,
+    category:"men",
+    name:"Taupe Hoodie & Joggers",
+    desc:"Comfortable matching casual tracksuit.",
+    price:1499,
+    image:"men-taupe-hoodie.jpg",
+    emoji:"🧥",
+    sizes:["S","M","L","XL","XXL","XXXL","XXXXL","XXXXXL"]
+  },
+  {
+    id:104,
+    category:"men",
+    name:"Blue Formal Shirt & Navy Trousers",
+    desc:"A smart formal outfit for work and occasions.",
+    price:1399,
+    image:"men-blue-formal.jpg",
+    emoji:"👔",
+    sizes:["S","M","L","XL","XXL","XXXL","XXXXL","XXXXXL"]
+  },
+
+  // KIDS
+  {
+    id:121,
+    category:"kids",
+    name:"Girls' Floral Party Dress",
+    desc:"A cheerful outfit for special occasions.",
+    price:699,
+    image:"",
+    emoji:"👗",
+    sizes:["XS","S","M","L","XL"]
+  },
+  {
+    id:122,
+    category:"kids",
+    name:"Boys' Casual Outfit",
+    desc:"Comfortable T-shirt and shorts.",
+    price:599,
+    image:"",
+    emoji:"👕",
+    sizes:["XS","S","M","L","XL"]
+  },
+  {
+    id:123,
+    category:"kids",
+    name:"Kids' Festive Outfit",
+    desc:"A lovely outfit for celebrations.",
+    price:899,
+    image:"",
+    emoji:"🎀",
+    sizes:["XS","S","M","L","XL"]
+  }
+];
+
+// JEWELLERY PRODUCTS
+// Existing jewellery product ID and price are preserved.
+
+const JEWELLERY_PRODUCTS = [
+  {
+    id:1,
+    category:"jewellery",
+    name:"White Moonstone Heart Jewellery Set",
+    desc:"Matching heart pendant necklace and earrings.",
+    price:199,
+    image:"white moon stone heart set 1.jpeg",
+    images:[
+      "white moon stone heart set 1.jpeg",
+      "white moon stone heart earring.jpeg",
+      "white moon stone heart  chain.jpeg"
+    ],
+    emoji:"💎"
+  }
+];
+
+const ALL_PRODUCTS = [...GARMENT_PRODUCTS,...JEWELLERY_PRODUCTS];
+
+let cart=[];
+
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+
+function productImage(p){
+  if(p.image){
+    return `<img src="${p.image}" alt="${p.name}"
+      onerror="this.parentElement.innerHTML='<span>${p.emoji}</span>'">`;
+  }
+  return `<span>${p.emoji}</span>`;
+}
+
+function renderProductCard(p){
+  const isGarment=p.category!=="jewellery";
+
+  let thumbnails="";
+  if(p.images){
+    thumbnails=`
+      <div style="display:flex;gap:7px;padding:9px;overflow:auto">
         ${p.images.map(img=>`
           <img src="${encodeURI(img)}"
-            onclick="document.getElementById('productImage${p.id}').src=encodeURI('${img}')"
-            style="width:65px;height:65px;object-fit:cover;cursor:pointer;border:1px solid #c6a064;">
+            alt="${p.name}"
+            onclick="document.getElementById('mainImage${p.id}').src=encodeURI('${img}')"
+            style="width:55px;height:55px;object-fit:cover;cursor:pointer;border:1px solid #c6a064;border-radius:5px">
         `).join("")}
+      </div>`;
+  }
+
+  return `
+    <article class="product">
+      <div class="product-art" id="mainImageBox${p.id}">
+        ${p.image
+          ? `<img id="mainImage${p.id}" src="${encodeURI(p.image)}"
+               alt="${p.name}"
+               onerror="this.parentElement.innerHTML='<span>${p.emoji}</span>'">`
+          : `<span>${p.emoji}</span>`
+        }
       </div>
+
+      ${thumbnails}
 
       <div class="product-info">
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
-        <div class="product-bottom">
-          <span class="price">${money(p.price)}</span>
-          <button class="add" onclick="addToCart(${p.id})">ADD +</button>
+        <div class="price">${money(p.price)}</div>
+
+        ${isGarment
+          ? `<div class="sample-label">SAMPLE PRODUCT · GARMENT</div>`
+          : `<div class="sample-label">HANDMADE JEWELLERY</div>`
+        }
+
+        <div class="product-actions">
+          ${isGarment
+            ? `<button class="try-btn" onclick="tryProduct(${p.id})">TRY NOW</button>`
+            : ""
+          }
+          <button class="add" onclick="addToCart(${p.id})">ADD TO BAG +</button>
         </div>
       </div>
     </article>
-  `).join("");
-
-  ["products","womenProducts","menProducts","kidsProducts"].forEach(id=>{
-    const section=document.getElementById(id);
-    if(section) section.innerHTML=html;
-  });
+  `;
 }
-function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});updateCart();openCart()}
-function updateCart(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0));document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{let p=PRODUCTS.find(p=>p.id===x.id);return `<div class="cartline"><div><strong>${p.name}</strong><br>${money(p.price)} × ${x.qty}</div><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button> ${x.qty} <button onclick="changeQty(${x.id},1)">+</button></div></div>`}).join(""):"<p class='small'>Your bag is empty. Add something lovely!</p>"}
-function changeQty(id,d){let x=cart.find(x=>x.id===id);if(x){x.qty+=d;if(x.qty<=0)cart=cart.filter(y=>y.id!==id)}updateCart()}
-function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("backdrop").classList.add("show")}
-function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("backdrop").classList.remove("show")}
 
-async function placeOrder(e) {
+function renderProducts(){
+  document.getElementById("womenProducts").innerHTML=
+    GARMENT_PRODUCTS.filter(p=>p.category==="women").map(renderProductCard).join("");
+
+  document.getElementById("menProducts").innerHTML=
+    GARMENT_PRODUCTS.filter(p=>p.category==="men").map(renderProductCard).join("");
+
+  document.getElementById("kidsProducts").innerHTML=
+    GARMENT_PRODUCTS.filter(p=>p.category==="kids").map(renderProductCard).join("");
+
+  document.getElementById("products").innerHTML=
+    JEWELLERY_PRODUCTS.map(renderProductCard).join("");
+}
+
+function tryProduct(id){
+  const p=ALL_PRODUCTS.find(item=>item.id===id);
+  if(!p)return;
+
+  const url="try-now.html?product="+encodeURIComponent(p.id)+
+    "&name="+encodeURIComponent(p.name)+
+    "&image="+encodeURIComponent(p.image);
+
+  window.location.href=url;
+}
+
+function addToCart(id){
+  const p=ALL_PRODUCTS.find(item=>item.id===id);
+  if(!p)return;
+
+  const item=cart.find(x=>x.id===id);
+  if(item){
+    item.qty++;
+  }else{
+    cart.push({id:id,qty:1});
+  }
+
+  updateCart();
+  openCart();
+}
+
+function updateCart(){
+  document.getElementById("cartCount").textContent=
+    cart.reduce((s,x)=>s+x.qty,0);
+
+  const total=cart.reduce((s,x)=>{
+    const p=ALL_PRODUCTS.find(p=>p.id===x.id);
+    return s+(p?p.price*x.qty:0);
+  },0);
+
+  document.getElementById("cartTotal").textContent=money(total);
+
+  document.getElementById("cartItems").innerHTML=cart.length
+    ? cart.map(x=>{
+        const p=ALL_PRODUCTS.find(p=>p.id===x.id);
+        if(!p)return "";
+
+        return `
+          <div class="cartline">
+            <div>
+              <strong>${p.name}</strong><br>
+              ${money(p.price)} × ${x.qty}
+            </div>
+            <div class="qty">
+              <button onclick="changeQty(${x.id},-1)">−</button>
+              ${x.qty}
+              <button onclick="changeQty(${x.id},1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("")
+    : "<p class='small'>Your bag is empty. Add something lovely!</p>";
+}
+
+function changeQty(id,d){
+  const item=cart.find(x=>x.id===id);
+  if(!item)return;
+
+  item.qty+=d;
+
+  if(item.qty<=0){
+    cart=cart.filter(x=>x.id!==id);
+  }
+
+  updateCart();
+}
+
+function openCart(){
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("backdrop").classList.add("show");
+}
+
+function closeCart(){
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("backdrop").classList.remove("show");
+}
+
+// PAYMENT
+// Existing jewellery payment integration is retained.
+// Garment payments are temporarily blocked until the
+// Cloudflare Worker is updated with the garment catalogue.
+
+async function placeOrder(e){
   e.preventDefault();
 
-  if (!cart.length) {
+  if(!cart.length){
     alert("Your bag is empty.");
     return;
   }
 
-  const button = document.getElementById("payButton");
-  const name = document.getElementById("customerName").value.trim();
-  const phone = document.getElementById("customerPhone").value.trim();
-  const address = document.getElementById("customerAddress").value.trim();
-  const district = document.getElementById("district").value;
+  const hasGarments=cart.some(item=>
+    GARMENT_PRODUCTS.some(p=>p.id===item.id)
+  );
 
-  if (!/^[6-9][0-9]{9}$/.test(phone)) {
+  if(hasGarments){
+    alert(
+      "Garment checkout is being prepared. " +
+      "Please contact LARYL for garment orders for now. " +
+      "Jewellery checkout is available."
+    );
+    return;
+  }
+
+  const button=document.getElementById("payButton");
+  const name=document.getElementById("customerName").value.trim();
+  const phone=document.getElementById("customerPhone").value.trim();
+  const address=document.getElementById("customerAddress").value.trim();
+  const district=document.getElementById("district").value;
+
+  if(!/^[6-9][0-9]{9}$/.test(phone)){
     alert("Please enter a valid 10-digit mobile number.");
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "PLEASE WAIT...";
+  button.disabled=true;
+  button.textContent="PLEASE WAIT...";
 
-  try {
-    const orderResponse = await fetch(
+  try{
+    const orderResponse=await fetch(
       "https://snowy-hat-c141.laryltrends.workers.dev/create-order",
       {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          items: cart.map(item => ({
-            id: item.id,
-            qty: item.qty
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          items:cart.map(item=>({
+            id:item.id,
+            qty:item.qty
           }))
         })
       }
     );
 
-    const order = await orderResponse.json();
+    const order=await orderResponse.json();
 
-    if (!orderResponse.ok) {
-      throw new Error(order.error || "Could not create payment order.");
+    if(!orderResponse.ok){
+      throw new Error(order.error||"Could not create payment order.");
     }
 
-    const options = {
-      key: order.key_id,
-      amount: order.amount,
-      currency: order.currency,
-      name: "LARYL",
-      description: "Handmade jewellery order",
-      order_id: order.order_id,
+    const options={
+      key:order.key_id,
+      amount:order.amount,
+      currency:order.currency,
+      name:"LARYL",
+      description:"LARYL jewellery order",
+      order_id:order.order_id,
 
-      prefill: {
-        name: name,
-        contact: phone
+      prefill:{
+        name:name,
+        contact:phone
       },
 
-      notes: {
-        delivery_address: address,
-        district: district
+      notes:{
+        delivery_address:address,
+        district:district
       },
 
-      theme: {
-        color: "#9a6c91"
-      },
+      theme:{color:"#481d35"},
 
-      handler: async function (payment) {
-        button.textContent = "VERIFYING PAYMENT...";
+      handler:async function(payment){
+        button.textContent="VERIFYING PAYMENT...";
 
-        try {
-          const verifyResponse = await fetch(
+        try{
+          const verifyResponse=await fetch(
             "https://snowy-hat-c141.laryltrends.workers.dev/verify-payment",
             {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-  ...payment,
-  customer: {
-    name: name,
-    phone: phone,
-    address: address,
-    district: district
-  },
-  items: cart.map(item => ({
-    id: item.id,
-    qty: item.qty
-  }))
-})
+              method:"POST",
+              headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({
+                ...payment,
+                customer:{
+                  name:name,
+                  phone:phone,
+                  address:address,
+                  district:district
+                },
+                items:cart.map(item=>({
+                  id:item.id,
+                  qty:item.qty
+                }))
+              })
             }
           );
 
-          const result = await verifyResponse.json();
+          const result=await verifyResponse.json();
 
-          if (!verifyResponse.ok || !result.verified) {
+          if(!verifyResponse.ok||!result.verified){
             throw new Error("Payment verification failed.");
           }
 
           alert(
-            "Thank you for shopping with LARYL, " +
-            name +
+            "Thank you for shopping with LARYL, "+
+            name+
             "! Your payment has been verified successfully."
           );
 
-          cart = [];
+          cart=[];
           updateCart();
           closeCart();
           document.getElementById("checkoutForm").reset();
 
-        } catch (error) {
+        }catch(error){
           alert(
-            "We could not verify your payment yet. " +
-            "Please contact LARYL with your payment ID: " +
+            "We could not verify your payment yet. "+
+            "Please contact LARYL with your payment ID: "+
             payment.razorpay_payment_id
           );
-        } finally {
-          button.disabled = false;
-          button.textContent = "PAY SECURELY";
+        }finally{
+          button.disabled=false;
+          button.textContent="PAY SECURELY";
         }
       },
 
-      modal: {
-        ondismiss: function () {
-          button.disabled = false;
-          button.textContent = "PAY SECURELY";
+      modal:{
+        ondismiss:function(){
+          button.disabled=false;
+          button.textContent="PAY SECURELY";
         }
       }
     };
 
-    const checkout = new Razorpay(options);
+    const checkout=new Razorpay(options);
 
-    checkout.on("payment.failed", function (failure) {
+    checkout.on("payment.failed",function(failure){
       alert(
-        "Payment was not completed. " +
-        (failure.error.description || "Please try again.")
+        "Payment was not completed. "+
+        (failure.error.description||"Please try again.")
       );
-      button.disabled = false;
-      button.textContent = "PAY SECURELY";
+      button.disabled=false;
+      button.textContent="PAY SECURELY";
     });
 
     checkout.open();
 
-  } catch (error) {
-    alert(error.message || "Something went wrong. Please try again.");
-    button.disabled = false;
-    button.textContent = "PAY SECURELY";
+  }catch(error){
+    alert(error.message||"Something went wrong. Please try again.");
+    button.disabled=false;
+    button.textContent="PAY SECURELY";
   }
 }
 
-renderProducts();updateCart();
+renderProducts();
+updateCart();
 </script>
-</body></html>
+
+</body>
+</html>
