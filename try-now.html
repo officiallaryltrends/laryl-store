@@ -339,6 +339,41 @@ footer {
 
   <div id="cameraStatus" class="status"></div>
 </section>
+  <!-- LARYL LIVE AR CAMERA -->
+
+<section class="panel">
+  <h2>03. LIVE VIRTUAL TRY-ON</h2>
+
+  <p>
+    Stand in front of your camera to begin your live clothing experience.
+  </p>
+
+  <div style="position:relative;background:#24151f;border-radius:14px;overflow:hidden;">
+    <video
+      id="liveCamera"
+      autoplay
+      playsinline
+      muted
+      style="width:100%;display:none;transform:scaleX(-1);">
+    </video>
+
+    <div id="cameraPlaceholder"
+      style="color:white;text-align:center;padding:65px 15px;">
+      Your live camera preview will appear here.
+    </div>
+  </div>
+
+  <button type="button" onclick="startLiveCamera()">
+    START LIVE CAMERA
+  </button>
+
+  <button type="button" class="gold-button"
+    onclick="stopLiveCamera()">
+    STOP CAMERA
+  </button>
+
+  <div id="cameraStatus" class="status"></div>
+</section>
 <!-- PHOTO -->
 
 <section class="panel">
