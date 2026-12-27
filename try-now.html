@@ -383,6 +383,8 @@ footer {
     <option>XL</option>
     <option>XXL</option>
     <option>XXXL</option>
+    <option>XXXXL</option>
+<option>XXXXXL</option>
   </select>
 
   <div id="sizeStatus" class="status"></div>
@@ -450,8 +452,9 @@ let genderMatched = false;
 
 const allowedSizes = [
   
-["XS", "S", "M", "L", "XL", "XXL", "XXXL", "XXXXL", "XXXXXL"]
-
+const allowedSizes = [
+  "XS", "S", "M", "L", "XL", "XXL",
+  "XXXL", "XXXXL", "XXXXXL"
 ];
 
 let sizeChart = [];
@@ -621,91 +624,89 @@ function showStatus(id, message, type) {
 // SIZE RECOMMENDATION
 
 function checkSize() {
+ function checkSize() {
   const bust = readMeasurement("bust");
   const waist = readMeasurement("waist");
   const hip = readMeasurement("hip");
 
-  const preferred =
-    document.getElementById("preferredSize").value;
-
+  const preferred = document.getElementById("preferredSize").value;
   const measurements = { bust, waist, hip };
 
-  const hasMeasurement =
-    bust !== null || waist !== null || hip !== null;
+  const entered = Object.values(measurements).filter(v => v !== null);
 
-  if (!hasMeasurement) {
-    showStatus(
-      "sizeStatus",
-      "Please enter at least one body measurement to calculate your size.",
-      "warning"
-    );
+  if (entered.length === 0) {
     sizeChecked = false;
+    showStatus("sizeStatus",
+      "Please enter at least one measurement in inches.",
+      "warning");
     return;
   }
 
   if (!Array.isArray(sizeChart) || sizeChart.length === 0) {
-    showStatus(
-      "sizeStatus",
-      "The size chart for this particular garment has not been added yet. We cannot safely recommend a size until LARYL adds its actual size chart.",
-      "warning"
-    );
     sizeChecked = false;
+    showStatus("sizeStatus",
+      "The size chart is not available for this garment.",
+      "warning");
     return;
   }
 
-  const matchingSizes = sizeChart.filter(row => {
-
-    return ["bust", "waist", "hip"].every(key => {
-
-      const value = measurements[key];
-
-      if (value === null) return true;
-
-      const min = Number(row[key + "Min"]);
-      const max = Number(row[key + "Max"]);
-
-      if (!Number.isFinite(min) || !Number.isFinite(max)) {
-        return false;
-      }
-
-      return value >= min && value <= max;
-    });
-  });
-
-  const ordered = matchingSizes
+  const scoredSizes = sizeChart
     .filter(row => allowedSizes.includes(row.size))
-    .sort((a, b) =>
-      allowedSizes.indexOf(a.size) -
-      allowedSizes.indexOf(b.size)
-    );
+    .map(row => {
+      let score = 0;
+      let checked = 0;
 
-  if (ordered.length === 0) {
-    recommendedSize = "";
+      ["bust", "waist", "hip"].forEach(key => {
+        const value = measurements[key];
+        if (value === null) return;
+
+        const min = Number(row[key + "Min"]);
+        const max = Number(row[key + "Max"]);
+
+        if (!Number.isFinite(min) || !Number.isFinite(max)) return;
+
+        checked++;
+
+        if (value < min) score += min - value;
+        else if (value > max) score += value - max;
+      });
+
+      return { size: row.size, score, checked };
+    })
+    .filter(row => row.checked > 0)
+    .sort((a, b) => {
+      if (a.score !== b.score) return a.score - b.score;
+      return allowedSizes.indexOf(a.size) - allowedSizes.indexOf(b.size);
+    });
+
+  if (scoredSizes.length === 0) {
     sizeChecked = false;
-
-    showStatus(
-      "sizeStatus",
-      "Your measurements do not fit within one matching size in this garment's size chart. Please check your measurements or contact LARYL for help.",
-      "warning"
-    );
-
+    showStatus("sizeStatus",
+      "Unable to calculate a size. Please contact LARYL.",
+      "warning");
     return;
   }
 
-  recommendedSize = ordered[0].size;
+  const best = scoredSizes[0];
+  recommendedSize = best.size;
   sizeChecked = true;
 
-  const message =
-    "Recommended size: " + recommendedSize +
-    ". Your measurements have been checked against this garment's size chart." +
-    (preferred && preferred !== recommendedSize
-      ? " Your preferred size was " + preferred +
-        ", but your measurements indicate " + recommendedSize + "."
-      : "");
+  let message = "Estimated recommended size: " + recommendedSize + ".";
 
-  showStatus("sizeStatus", message, "good");
+  if (best.score === 0) {
+    message += " All entered measurements fit within this size range.";
+  } else {
+    message += " This is the closest size based on your measurements. Please check the fit carefully.";
+  }
+
+  if (preferred && preferred !== recommendedSize) {
+    message += " Your preferred size is " + preferred +
+      ", but our calculation suggests " + recommendedSize + ".";
+  }
+
+  showStatus("sizeStatus", message,
+    best.score === 0 ? "good" : "warning");
 }
-
 function readMeasurement(id) {
   const input = document.getElementById(id);
   const value = input.value.trim();
@@ -718,7 +719,8 @@ function readMeasurement(id) {
     return null;
   }
 
-  return number;
+  // Convert customer input from inches to centimetres.
+  return number * 2.54;
 }
 
 // CONTINUE
