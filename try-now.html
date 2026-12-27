@@ -304,7 +304,41 @@ footer {
     <option>Deep</option>
   </select>
 </section>
+<!-- LARYL LIVE AR CAMERA -->
 
+<section class="panel">
+  <h2>03. LIVE VIRTUAL TRY-ON</h2>
+
+  <p>
+    Stand in front of your camera to begin your live clothing experience.
+  </p>
+
+  <div style="position:relative;background:#24151f;border-radius:14px;overflow:hidden;">
+    <video
+      id="liveCamera"
+      autoplay
+      playsinline
+      muted
+      style="width:100%;display:none;transform:scaleX(-1);">
+    </video>
+
+    <div id="cameraPlaceholder"
+      style="color:white;text-align:center;padding:65px 15px;">
+      Your live camera preview will appear here.
+    </div>
+  </div>
+
+  <button type="button" onclick="startLiveCamera()">
+    START LIVE CAMERA
+  </button>
+
+  <button type="button" class="gold-button"
+    onclick="stopLiveCamera()">
+    STOP CAMERA
+  </button>
+
+  <div id="cameraStatus" class="status"></div>
+</section>
 <!-- PHOTO -->
 
 <section class="panel">
@@ -449,7 +483,67 @@ let uploadedPhoto = false;
 let recommendedSize = "";
 let sizeChecked = false;
 let genderMatched = false;
+let cameraStream = null;
 
+async function startLiveCamera() {
+  const video = document.getElementById("liveCamera");
+  const placeholder = document.getElementById("cameraPlaceholder");
+
+  try {
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+      throw new Error("Camera access requires a secure HTTPS connection.");
+    }
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: "user",
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      },
+      audio: false
+    });
+
+    video.srcObject = cameraStream;
+    video.style.display = "block";
+    placeholder.style.display = "none";
+
+    await video.play();
+
+    showStatus(
+      "cameraStatus",
+      "Camera started successfully! Stand in front of the camera.",
+      "good"
+    );
+
+  } catch (error) {
+    showStatus(
+      "cameraStatus",
+      "Unable to access camera. Please allow camera permission and try again.",
+      "error"
+    );
+  }
+}
+
+function stopLiveCamera() {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
+    cameraStream = null;
+  }
+
+  const video = document.getElementById("liveCamera");
+
+  video.srcObject = null;
+  video.style.display = "none";
+
+  document.getElementById("cameraPlaceholder").style.display = "block";
+
+  showStatus(
+    "cameraStatus",
+    "Camera stopped.",
+    "warning"
+  );
+}
 const allowedSizes = [
   
 const allowedSizes = [
