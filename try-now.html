@@ -535,23 +535,26 @@ async function startLiveCamera() {
 }
 
 function stopLiveCamera() {
+  if (poseAnimationId) {
+    cancelAnimationFrame(poseAnimationId);
+    poseAnimationId = null;
+  }
+
   if (cameraStream) {
     cameraStream.getTracks().forEach(track => track.stop());
     cameraStream = null;
   }
 
   const video = document.getElementById("liveCamera");
-
   video.srcObject = null;
   video.style.display = "none";
 
+  const canvas = document.getElementById("poseCanvas");
+  canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+
   document.getElementById("cameraPlaceholder").style.display = "block";
 
-  showStatus(
-    "cameraStatus",
-    "Camera stopped.",
-    "warning"
-  );
+  showStatus("cameraStatus", "Camera stopped.", "warning");
 }
   
 const allowedSizes = [
